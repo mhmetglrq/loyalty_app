@@ -32,7 +32,12 @@ class _EarnScreenState extends ConsumerState<EarnScreen> {
   @override
   void initState() {
     super.initState();
-    ref.read(scannerLifecycleProvider.notifier).attach();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
+      ref.read(scannerLifecycleProvider.notifier).attach();
+    });
   }
 
   @override

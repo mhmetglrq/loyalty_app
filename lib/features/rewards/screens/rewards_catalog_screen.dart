@@ -175,7 +175,7 @@ class _RewardsCatalogScreenState extends ConsumerState<RewardsCatalogScreen> {
                                         crossAxisCount: columns,
                                         crossAxisSpacing: 12,
                                         mainAxisSpacing: 12,
-                                        childAspectRatio: 0.72,
+                                        mainAxisExtent: 320,
                                       ),
                                   itemBuilder: (context, index) {
                                     final reward = visibleRewards[index];

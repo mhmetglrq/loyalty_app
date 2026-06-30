@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-
 import 'package:loyalty_app/core/error/failures.dart';
 import 'package:loyalty_app/core/error/result.dart';
 import 'package:loyalty_app/core/services/secure_storage_service.dart';

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:loyalty_app/core/theme/app_colors.dart';
 import 'package:loyalty_app/features/auth/auth_strings.dart';
@@ -380,6 +381,14 @@ class _CompletedProfile extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               FilledButton(
+                onPressed: () => context.go('/'),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
+                ),
+                child: const Text('Devam et'),
+              ),
+              const SizedBox(height: 12),
+              TextButton(
                 onPressed: onSignOut,
                 child: const Text(AuthStrings.signOut),
               ),

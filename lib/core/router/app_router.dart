@@ -1,9 +1,11 @@
 import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/auth_screen.dart';
 import '../../features/earn/presentation/earn_screen.dart';
+import '../../features/home/screens/home_screen.dart';
 import '../../features/tier/presentation/tier_screen.dart';
 
 class AppRoutes {
+  static const String home = '/';
   static const String auth = '/auth';
   static const String earn = '/earn';
   static const String tier = '/tier';
@@ -11,16 +13,12 @@ class AppRoutes {
 
 final appRouter = GoRouter(
   initialLocation: '/auth',
-
-  redirect: (context, state) {
-    // TODO: replace with real auth check (e.g. via Riverpod provider)
-    const bool isLoggedIn = bool.fromEnvironment('AUTH_LOGGED_IN');
-    final onAuthPage = state.matchedLocation.startsWith('/auth');
-    if (!isLoggedIn && !onAuthPage) return '/auth';
-    if (isLoggedIn && onAuthPage) return '/';
-    return null;
-  },
   routes: [
+    GoRoute(
+      path: '/',
+      name: AppRoutes.home,
+      builder: (context, state) => const HomeScreen(),
+    ),
     GoRoute(
       path: '/auth',
       name: AppRoutes.auth,
